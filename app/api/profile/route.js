@@ -1,27 +1,16 @@
 import { NextResponse } from "next/server";
-import { parse } from "cookie";
+import { cookies } from "next/headers";
 
-export async function GET(req) {
-  const cookieHeader = req.headers.get("cookie");
-  if (!cookieHeader) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const cookies = parse(cookieHeader);
-  const token = cookies.token;
-
-  if (!token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+export async function GET() {
   try {
+    const token = cookies().get("token")?.value;
+    if (!token) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/profile`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-
-    if (!res.ok) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
 
     const data = await res.json();
     return NextResponse.json(data);

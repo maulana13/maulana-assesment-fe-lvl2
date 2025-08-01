@@ -1,13 +1,14 @@
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../context/AuthContext";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
+  const { setUser } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,11 +19,20 @@ export default function LoginPage() {
       body: JSON.stringify({ email, password }),
     });
 
-    if (res.ok) {
+    const data = await res.json();
+
+    if (res.ok && data.token) {
+      localStorage.setItem("token", data.token);
+
+      const profileRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/profile`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+      });
+      const profileData = await profileRes.json();
+      setUser(profileData);
+
       router.push("/profile");
     } else {
-      const data = await res.json();
-      setError(data.error);
+      setError(data.error || "Login gagal");
     }
   };
 
@@ -34,7 +44,6 @@ export default function LoginPage() {
       >
         <h1 className="text-2xl font-bold mb-4 text-center">Login</h1>
         {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
-
         <input
           type="email"
           placeholder="Email"

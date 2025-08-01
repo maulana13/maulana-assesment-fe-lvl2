@@ -1,17 +1,20 @@
-import { NextResponse } from "next/server";
 import { serialize } from "cookie";
 
-export async function POST() {
-  const cookie = serialize("token", "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 0,
-    path: "/",
-  });
+export default function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ message: "Method not allowed" });
+  }
 
-  return new NextResponse(JSON.stringify({ message: "Logout sukses" }), {
-    status: 200,
-    headers: { "Set-Cookie": cookie },
-  });
+  res.setHeader(
+    "Set-Cookie",
+    serialize("token", "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV !== "development",
+      expires: new Date(0),
+      sameSite: "strict",
+      path: "/",
+    })
+  );
+
+  res.status(200).json({ message: "Logged out" });
 }

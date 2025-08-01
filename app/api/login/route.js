@@ -29,7 +29,7 @@ export async function POST(req) {
       path: "/",
     });
 
-    return new NextResponse(JSON.stringify({ message: "Login sukses" }), {
+    return new NextResponse(JSON.stringify({ token, message: "Login sukses" }), {
       status: 200,
       headers: { "Set-Cookie": cookie },
     });
