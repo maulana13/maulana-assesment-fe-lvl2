@@ -35,7 +35,7 @@ export async function POST(req) {
     });
   } catch (error) {
     return NextResponse.json(
-      { error: "Terjadi kesalahan server" },
+      { error: "Login Gagal" },
       { status: 500 }
     );
   }

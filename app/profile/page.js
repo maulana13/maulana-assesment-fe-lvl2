@@ -21,7 +21,7 @@ export default function ProfilePage() {
         const data = await res.json();
         setProfile(data);
       } catch (error) {
-        console.error("Gagal mengambil profil:", error);
+        console.error("Gagal menerima profil:", error);
         router.push("/login");
       } finally {
         setLoading(false);
@@ -35,15 +35,25 @@ export default function ProfilePage() {
   if (!profile) return null;
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold">Selamat datang, {profile.name}</h1>
-      <img
-        src={profile.avatar}
-        alt="Avatar"
-        className="w-24 h-24 rounded-full my-4"
-      />
-      <p>Email: {profile.email}</p>
-      <p>Role: {profile.role}</p>
+    <div className="flex justify-center mt-10">
+      <div className="bg-white shadow-lg rounded-lg p-6 max-w-md w-full text-center">
+        <h1 className="text-2xl font-bold mb-4">
+          Selamat datang, {profile.name}
+        </h1>
+        <img
+          src={profile.avatar}
+          alt="Avatar"
+          className="w-24 h-24 rounded-full mx-auto my-4 border"
+        />
+        <p className="mb-2">
+          <span className="font-semibold">Email:</span> {profile.email}
+        </p>
+        <p>
+          <span className="font-semibold">Role:</span> {profile.role}
+        </p>
+      </div>
     </div>
+
+
   );
 }

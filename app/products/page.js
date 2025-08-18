@@ -22,7 +22,7 @@ export default function ProductsPage() {
       .then((res) => {
         if (res.status === 401) {
           router.push("/login");
-          throw new Error("Unauthorized");
+          throw new Error("Tidak memiliki otorisasi");
         }
         return res.json();
       })
@@ -43,31 +43,38 @@ export default function ProductsPage() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Daftar Produk</h1>
+      <h1 className="text-2xl font-bold mb-6 text-center">Daftar Produk</h1>
+      
       {products.length === 0 ? (
-        <p>Tidak ada produk</p>
+        <p className="text-center text-gray-500">Produk Tidak Ditemukan</p>
       ) : (
-        <table className="min-w-full border border-gray-300">
-          <thead>
-            <tr className="bg-gray-200">
-              <th className="border px-4 py-2">ID</th>
-              <th className="border px-4 py-2">Product Name</th>
-              <th className="border px-4 py-2">Product Brand</th>
-              <th className="border px-4 py-2">Product Owner</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p, index) => (
-              <tr key={`${p.product_id}-${index}`}>
-                <td className="border px-4 py-2">{p.product_id}</td>
-                <td className="border px-4 py-2">{p.product_name}</td>
-                <td className="border px-4 py-2">{p.product_brand}</td>
-                <td className="border px-4 py-2">{p.owner_name}</td>
+        <div className="overflow-x-auto">
+          <table className="min-w-full border border-gray-300 rounded-lg overflow-hidden shadow-md">
+            <thead>
+              <tr className="bg-gradient-to-r from-blue-500 to-blue-700 text-white">
+                <th className="border px-4 py-2">ID</th>
+                <th className="border px-4 py-2">Product Name</th>
+                <th className="border px-4 py-2">Product Brand</th>
+                <th className="border px-4 py-2">Product Owner</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {products.map((p, index) => (
+                <tr
+                  key={`${p.product_id}-${index}`}
+                  className="hover:bg-blue-50 transition-colors"
+                >
+                  <td className="border px-4 py-2 text-center">{p.product_id}</td>
+                  <td className="border px-4 py-2">{p.product_name}</td>
+                  <td className="border px-4 py-2">{p.product_brand}</td>
+                  <td className="border px-4 py-2">{p.owner_name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
+
 }

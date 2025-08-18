@@ -6,7 +6,7 @@ export async function GET(req) {
     const authHeader = req.headers.get("authorization");
     
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized - token missing" }, { status: 401 });
+      return NextResponse.json({ error: "Belum memiliki token" }, { status: 401 });
     }
 
     const token = authHeader.split(" ")[1];
@@ -21,7 +21,7 @@ export async function GET(req) {
     return NextResponse.json(rows);
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Gagal mengambil data" }, { status: 500 });
+    return NextResponse.json({ error: "Gagal mengirim data" }, { status: 500 });
   }
 }
 
